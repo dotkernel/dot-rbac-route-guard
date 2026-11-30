@@ -1,6 +1,6 @@
-# Upgrading from 0.x to 2.0
+# Upgrading from 0.x to 1.0
 
-There is no 1.x release. Version 2.0.0 follows 0.2.0.
+Version 1.0.0 follows 0.2.0.
 
 ## Changes that can break your code
 
@@ -22,7 +22,7 @@ There is no 1.x release. Version 2.0.0 follows 0.2.0.
 ## Replacing plugin manager features
 
 In 0.x, `guard_manager` and `guards_provider_manager` accepted all Laminas Service Manager keys.
-In 2.0, only `factories` and `aliases` are read.
+In 1.0, only `factories` and `aliases` are read.
 
 Before:
 

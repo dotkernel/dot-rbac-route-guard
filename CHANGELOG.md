@@ -1,13 +1,13 @@
 # Changelog
 
-## 2.0.0 - TBD
+## 1.0.0 - TBD
 
 ### Added
 
 - Support for PHP 8.6.
 - `Dot\Rbac\Route\Guard\Plugin\AbstractPluginManager`, a plugin manager that works with any PSR-11 container.
 - `psr/container`, `psr/http-server-handler`, `laminas/laminas-eventmanager` and `dotkernel/dot-authorization` as direct requirements.
-- Documentation for version 2, with an upgrade guide and a page about the authorization events.
+- Documentation for version 1, with an upgrade guide and a page about the authorization events.
 - Tests for `RbacGuardMiddleware`, `ForbiddenHandler` and their factories. The tests use fixtures instead of mocks.
 
 ### Changed

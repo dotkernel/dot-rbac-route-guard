@@ -1,15 +1,30 @@
-# dot-rbac-route-guard
+# Overview
 
-`dot-rbac-route-guard` is Dotkernel's RBAC Route guard component.
+`dot-rbac-route-guard` is Dotkernel's RBAC route guard component.
 
-Defines authorization guards that authorize users to access certain parts of an application based on various criteria.
-If the authorization service can be used to check authorization on a narrow level, the guards are meant to work as gateways to bigger parts of an application.
-Usually, you'll want to use both methods in an application for increased security.
+The package gives authorization guards that control access to the routes of a Mezzio application.
+The authorization service of `dotkernel/dot-rbac` checks permissions at a narrow level, for example in a handler.
+The guards work as gateways to larger parts of an application, before the handler runs.
+Use both methods together for better security.
+
+## Parts of the package
+
+| Part | Purpose |
+| --- | --- |
+| `RouteGuard` | Grants access to a route by identity role |
+| `RoutePermissionGuard` | Grants access to a route by permission |
+| `ArrayGuardsProvider` | Creates the guards from the configuration |
+| `RbacGuardMiddleware` | Asks every guard about the matched route, then allows or stops the request |
+| `ForbiddenHandler` | Catches a `ForbiddenException` and renders the 403 page |
+| Authorization events | Let your listeners change the request or the decision, or return a response |
+
+The guards and the guards providers are created by small plugin managers.
+The plugin managers use only `psr/container`, so the package works with any PSR-11 container that accepts a factory for each service key.
 
 ## Badges
 
 ![OSS Lifecycle](https://img.shields.io/osslifecycle/dotkernel/dot-rbac-route-guard)
-![PHP from Packagist (specify version)](https://img.shields.io/packagist/php-v/dotkernel/dot-rbac-route-guard/0.2.0)
+![PHP from Packagist (specify version)](https://img.shields.io/packagist/php-v/dotkernel/dot-rbac-route-guard/1.0.0)
 
 [![GitHub issues](https://img.shields.io/github/issues/dotkernel/dot-rbac-route-guard)](https://github.com/dotkernel/dot-rbac-route-guard/issues)
 [![GitHub forks](https://img.shields.io/github/forks/dotkernel/dot-rbac-route-guard)](https://github.com/dotkernel/dot-rbac-route-guard/network)

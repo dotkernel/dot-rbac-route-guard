@@ -15,15 +15,15 @@ Documentation is available at: https://docs.dotkernel.org/dot-rbac-route-guard/.
 
 | Version | Supported | PHP version |
 | --- | --- | --- |
-| 2.x | :white_check_mark: | ![PHP from Packagist (specify version)](https://img.shields.io/packagist/php-v/dotkernel/dot-rbac-route-guard/2.0.0) |
+| 1.x | :white_check_mark: | ![PHP from Packagist (specify version)](https://img.shields.io/packagist/php-v/dotkernel/dot-rbac-route-guard/1.0.0) |
 | 0.x | :x: | ![PHP from Packagist (specify version)](https://img.shields.io/packagist/php-v/dotkernel/dot-rbac-route-guard/0.2.0) |
 
-There is no 1.x release. To upgrade from 0.x, read the [upgrade guide](https://docs.dotkernel.org/dot-rbac-route-guard/v2/upgrading/).
+To upgrade from 0.x, read the [upgrade guide](https://docs.dotkernel.org/dot-rbac-route-guard/v1/upgrading/).
 
 ## Badges
 
 ![OSS Lifecycle](https://img.shields.io/osslifecycle/dotkernel/dot-rbac-route-guard)
-![PHP from Packagist (specify version)](https://img.shields.io/packagist/php-v/dotkernel/dot-rbac-route-guard/2.0.0)
+![PHP from Packagist (specify version)](https://img.shields.io/packagist/php-v/dotkernel/dot-rbac-route-guard/1.0.0)
 
 [![GitHub issues](https://img.shields.io/github/issues/dotkernel/dot-rbac-route-guard)](https://github.com/dotkernel/dot-rbac-route-guard/issues)
 [![GitHub forks](https://img.shields.io/github/forks/dotkernel/dot-rbac-route-guard)](https://github.com/dotkernel/dot-rbac-route-guard/network)
@@ -94,7 +94,7 @@ return [
 ```
 
 A request continues only when every guard grants access.
-The [configuration page](https://docs.dotkernel.org/dot-rbac-route-guard/v2/configuration/) explains all keys and rule formats.
+The [configuration page](https://docs.dotkernel.org/dot-rbac-route-guard/v1/configuration/) explains all keys and rule formats.
 
 ## Register the middleware in the pipeline
 
