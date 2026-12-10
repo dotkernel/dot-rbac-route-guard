@@ -1,28 +1,61 @@
-# Register the RbacGuardMiddleware in the pipeline
+# Register the middleware in the pipeline
 
-The last step to use this package is to register the middleware.
-This middleware triggers the authorization event.
-You MUST insert this middleware between the routing middleware and the dispatch middleware of the application, because the guards need the `RouteResult` in order to get the matched route and params.
+Add two middleware to `config/pipeline.php`:
 
-## middleware-pipeline.global.php
+- `ForbiddenHandler` catches a `ForbiddenException` and renders the 403 page.
+- `RbacGuardMiddleware` asks the guards about the matched route.
+
+Add both after `RouteMiddleware` and before `DispatchMiddleware`.
+The guards need the `RouteResult` that `RouteMiddleware` adds to the request.
+
+> Without a `RouteResult`, `RbacGuardMiddleware` lets the request continue, also under the `deny` policy.
+> If you add `RbacGuardMiddleware` before `RouteMiddleware`, every route is open.
+
+Add `ForbiddenHandler` before `RbacGuardMiddleware`, so that it can catch the exception of the guards.
+
+## pipeline.php
 
 ```php
-//...
+<?php
 
-'routing' => [
-    'middleware' => [
-        ApplicationFactory::ROUTING_MIDDLEWARE,
+declare(strict_types=1);
 
-        //...
+use Dot\Rbac\Route\Guard\Middleware\ForbiddenHandler;
+use Dot\Rbac\Route\Guard\Middleware\RbacGuardMiddleware;
+use Mezzio\Application;
+use Mezzio\Router\Middleware\DispatchMiddleware;
+use Mezzio\Router\Middleware\RouteMiddleware;
 
-        \Dot\Rbac\Route\Guard\Middleware\RbacGuardMiddleware::class,
+return function (Application $app): void {
+    // ...
+    $app->pipe(RouteMiddleware::class);
 
-        //...
+    // ...
+    // Add your authentication middleware here, if you use one.
 
-        ApplicationFactory::DISPATCH_MIDDLEWARE,
-    ],
-    'priority' => 1,
-],
+    $app->pipe(ForbiddenHandler::class);
+    $app->pipe(RbacGuardMiddleware::class);
 
-//...
+    // ...
+    $app->pipe(DispatchMiddleware::class);
+    // ...
+};
 ```
+
+## The 403 page
+
+`ForbiddenHandler` renders the template `error::403` with these variables: `request`, `uri`, `message`, `status` and `reason`.
+When `debug` is `true` in the configuration, the template also gets `error`, the exception.
+
+To use another template, set it in the configuration:
+
+```php
+'mezzio' => [
+    'error_handler' => [
+        'template_403' => 'app::forbidden',
+    ],
+],
+```
+
+When the container has no `Mezzio\Template\TemplateRendererInterface` service, `ForbiddenHandler` throws the `ForbiddenException` again.
+Then the error handler of the application processes it.
