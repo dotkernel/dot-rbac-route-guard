@@ -5,6 +5,8 @@
 ### Added
 
 - Support for PHP 8.6.
+- Support for `mezzio/mezzio-router` 4 and `mezzio/mezzio-template` 3.
+- Support for `dotkernel/dot-authentication` 3, `dotkernel/dot-authorization` 4, `dotkernel/dot-event` 5 and `dotkernel/dot-rbac` 5.
 - `Dot\Rbac\Route\Guard\Plugin\AbstractPluginManager`, a plugin manager that works with any PSR-11 container.
 - `psr/container`, `psr/http-server-handler`, `laminas/laminas-eventmanager` and `dotkernel/dot-authorization` as direct requirements.
 - Documentation for version 1, with an upgrade guide and a page about the authorization events.
@@ -12,6 +14,15 @@
 
 ### Changed
 
+- The minimum versions of the requirements:
+    - `dotkernel/dot-authentication` 2.8.0 (was 2.3.4)
+    - `dotkernel/dot-authorization` 3.9.0 (new direct requirement)
+    - `dotkernel/dot-event` 4.5.0 (was 4.2)
+    - `dotkernel/dot-rbac` 4.3.0 (was 4.0)
+    - `laminas/laminas-diactoros` 3.10.0 (was 3.3.0)
+    - `laminas/laminas-stdlib` 3.22 (was 3.19)
+    - `mezzio/mezzio-router` 3.20 (was 3.17)
+    - `mezzio/mezzio-template` 2.13.0 (was 2.10.0)
 - The package works with any PSR-11 container. `GuardPluginManager` and `GuardsProviderPluginManager` extend `Dot\Rbac\Route\Guard\Plugin\AbstractPluginManager`. The `guard_manager` and `guards_provider_manager` config keys read only `factories` and `aliases`.
 - A request continues only when every guard grants access, also under the `deny` policy. When no guards are configured, the global `protection_policy` decides.
 - A route rule without values in `RoutePermissionGuard` denies access, as it does in `RouteGuard`.
@@ -43,6 +54,7 @@
 - A listener that returned a response caused a `TypeError`.
 - `ForbiddenHandlerFactory` raised a warning when the `debug` key was not set.
 - `RbacGuardOptionsFactory` raised a warning when the `dot_authorization` key was not set.
+- `ForbiddenHandlerFactory` sent an empty `template_403` value to the template renderer. It now uses `error::403`.
 - The `*` wildcard in a rule with `permissions` and `condition` had no effect.
 - The message for an invalid `condition` showed the type instead of the value.
 - Wrong class names and an Expressive 2 pipeline example in the documentation.

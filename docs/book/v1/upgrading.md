@@ -7,6 +7,7 @@ Version 1.0.0 follows 0.2.0.
 | Change | Symptom | Fix |
 | --- | --- | --- |
 | PHP 8.2 is not supported | Composer does not install the package | Use PHP 8.3 or newer |
+| The minimum versions of the requirements are higher | Composer does not install the package | Update the requirements. The [installation page](installation.md) lists the versions |
 | Under the `deny` policy, every guard must grant access | A route that passed before now returns 403 | List the route in every guard, or set `protection_policy => allow` in the `options` of the guard that must ignore it |
 | A route rule without values denies access in `RoutePermissionGuard` | 403 on a route listed as `'route'` or `'route' => []` | Use `['*']` to allow everyone |
 | An invalid `protection_policy` causes an exception | `InvalidArgumentException` when the options or a guard are created | Use `allow` or `deny` |
