@@ -38,7 +38,7 @@ class ForbiddenHandlerFactory
         $debug  = ($config['debug'] ?? false) === true;
 
         $template = $config['mezzio']['error_handler']['template_403'] ?? null;
-        $template = is_string($template) ? $template : ForbiddenHandler::TEMPLATE_DEFAULT;
+        $template = is_string($template) && $template !== '' ? $template : ForbiddenHandler::TEMPLATE_DEFAULT;
 
         $authorizationService = $container->get(AuthorizationInterface::class);
         if (! $authorizationService instanceof AuthorizationInterface) {

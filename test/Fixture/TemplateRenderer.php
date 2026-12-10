@@ -24,10 +24,18 @@ class TemplateRenderer implements TemplateRendererInterface
         return 'rendered:' . $name;
     }
 
+    /**
+     * Mezzio Template 2.x requires this method. Version 3.x does not have it.
+     */
     public function addPath(string $path, ?string $namespace = null): void
     {
     }
 
+    /**
+     * Mezzio Template 2.x requires this method. Version 3.x does not have it.
+     *
+     * @return array<never>
+     */
     public function getPaths(): array
     {
         return [];

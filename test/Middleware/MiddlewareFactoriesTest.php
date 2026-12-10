@@ -82,6 +82,21 @@ class MiddlewareFactoriesTest extends TestCase
         $this->assertSame([AuthorizationEvent::EVENT_FORBIDDEN], $this->listener->events);
     }
 
+    public function testForbiddenHandlerFactoryUsesDefaultTemplateForEmptyName(): void
+    {
+        $container = $this->container(
+            ['mezzio' => ['error_handler' => ['template_403' => '']]],
+            [TemplateRendererInterface::class => new TemplateRenderer()]
+        );
+
+        $response = (new ForbiddenHandlerFactory())($container)->process(
+            Request::withoutRoute(),
+            new RequestHandler(static fn () => throw new ForbiddenException('no'))
+        );
+
+        $this->assertSame('rendered:' . ForbiddenHandler::TEMPLATE_DEFAULT, (string) $response->getBody());
+    }
+
     public function testForbiddenHandlerFactoryTreatsNonBooleanDebugAsFalse(): void
     {
         $handler = (new ForbiddenHandlerFactory())($this->container(['debug' => 'yes']));

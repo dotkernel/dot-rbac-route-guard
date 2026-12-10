@@ -30,6 +30,9 @@ class ForbiddenHandler implements MiddlewareInterface, AuthorizationEventListene
 
     protected ?TemplateRendererInterface $renderer;
 
+    /**
+     * @param non-empty-string $template
+     */
     public function __construct(
         protected AuthorizationInterface $authorizationService,
         protected RbacGuardOptions $options,
