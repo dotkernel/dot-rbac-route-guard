@@ -2,10 +2,6 @@
     "name": "dotkernel/dot-rbac-route-guard",
     "type": "library",
     "description": "Dotkernel RBAC route guard component for Mezzio, for any PSR-11 container",
-    "support": {
-        "docs": "https://docs.dotkernel.org/dot-rbac-route-guard/",
-        "issues": "https://github.com/dotkernel/dot-rbac-route-guard/issues"
-    },
     "license": "MIT",
     "homepage": "https://github.com/dotkernel/dot-rbac-route-guard",
     "keywords": [
