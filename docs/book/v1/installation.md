@@ -3,7 +3,7 @@
 ## Requirements
 
 - PHP 8.3, 8.4, 8.5 or 8.6.
-- A Mezzio application with `mezzio/mezzio-router`.
+- A Mezzio application that pipes `Mezzio\Router\Middleware\RouteMiddleware` before the middleware of this package. Without it, the request has no `RouteResult`, and `RbacGuardMiddleware` lets every request continue.
 - `dotkernel/dot-rbac`, configured with roles and permissions. Configure it before you use this package.
 - A PSR-11 container that accepts a factory for each service key, for example Laminas Service Manager.
 

@@ -7,6 +7,10 @@ Add two middleware to `config/pipeline.php`:
 
 Add both after `RouteMiddleware` and before `DispatchMiddleware`.
 The guards need the `RouteResult` that `RouteMiddleware` adds to the request.
+
+> Without a `RouteResult`, `RbacGuardMiddleware` lets the request continue, also under the `deny` policy.
+> If you add `RbacGuardMiddleware` before `RouteMiddleware`, every route is open.
+
 Add `ForbiddenHandler` before `RbacGuardMiddleware`, so that it can catch the exception of the guards.
 
 ## pipeline.php
